@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <changeSet author="trongbui" id="v1_20251201_create_student_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_student_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbui" id="v1_20251201_create_otp_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_otp_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbui" id="v1_20251201_create_tutor_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_tutor_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbui" id="v1_20251201_create_grade_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_grade_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbui" id="v1_20251201_create_subject_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_subject_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbui" id="v1_20251201_create_tutor_subject_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_tutor_subject_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20251010_create_certificate_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251010_create_certificate.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbui" id="v1_20251201_create_session_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_session_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20252010_create_admin_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20252010_create_admin_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20251201_create_attachment_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_attachment_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20252110_create_contract_template_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20252110_create_contract_template_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20252011_insert_admin_data" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20252011_insert_admin_data.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20252110_create_contract_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20252110_create_contract_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20252110_contract_history_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20252110_contract_history_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_2025_contract_signature_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_2025_contract_signature_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20252110_tutor_application_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20252110_tutor_application_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbui" id="v1_20251201_create_message_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_message_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20252410_create_subscription_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20252410_create_subscription_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20252410_create_tutor_subscription" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20252410_create_tutor_subscription.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20252110_create_transaction_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20252110_create_transaction_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbui" id="v1_20251201_create_feedback_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_feedback_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbui" id="v1_20251201_create_order_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_order_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbui" id="v1_20251201_create_order_item_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_order_item_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbui" id="v1_20251201_create_favourite_tutor_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_favourite_tutor_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbui" id="v1_20251201_create_refund_request_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251201_create_refund_request_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="system" id="v1_20253101_alter_contract_workflow" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20253101_alter_contract_workflow.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="system" id="v1_20253101_create_contract_version" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20253101_create_contract_version_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="system" id="v1_20253101_alter_contract_signature" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20253101_alter_contract_signature.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="system" id="v1_20253101_create_contract_activity_log" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20253101_create_contract_activity_log_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="system" id="v1_20253101_create_contract_comment" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20253101_create_contract_comment_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20251011_insert_student_data" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251011_insert_student_data.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20251011_insert_tutor_data" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251011_insert_tutor_data.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20251110_insert_grade_subject_data" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251110_insert_grade_subject_data.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbd" id="v1_20251110_insert_notifications_data" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251110_insert_notification_data.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbd" id="v1_20253101_create_news_version_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20253101_create_news_version_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbd" id="v1_20253101_create_payroll_requests_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20253101_create_payroll_requests_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbd" id="v1_20253101_create_payroll_request_details_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20253101_create_payroll_request_details_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20251101_create_user_interactions_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251101_create_user_interactions_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20251911_alter_feedback" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251911_alter_feedback.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20252611_create_recommend_impression" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20252611_create_recommend_impression.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20252611_create_recommend_clicks" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20252611_create_recommend_clicks.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20252611_create_recommend_bookings" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20252611_create_recommend_bookings.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbd" id="v1_20253101_create_bank_accounts_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:db/sources/v1_20253101_create_bank_accounts_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbd" id="v1_20253101_create_support_requests_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20253101_create_support_requests_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbd" id="v2_20253101_insert_admin_data_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v2_20253101_insert_admin_data_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20253011_alter_tutor_application" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20253011_alter_tutor_application.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="assistant" id="v1_20253202_create_student_preferences_table" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20253202_create_student_preferences_table.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20251206_set_role_admin_total" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251206_set_role_admin_total.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="codex" id="v1_20260301_create_recycle_bin_records" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20260301_create_recycle_bin_records.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20251011_insert_avatar_tutor_data" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20251011_insert_avatar_tutor_data.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20260315_drop_uq_tutor_one_current" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20260315_drop_uq_tutor_one_current.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20260619_alter_contract_history_status" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20260619_alter_contract_history_status.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="khoilnm" id="v1_20260701_alter_contract_status_enum" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20260701_alter_contract_status_enum.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="codex" id="v1_20260705_add_contract_sign_token" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20260705_add_contract_sign_token.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbd" id="v1_20260701_alter_transactions_entityId" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20260701_alter_transactions_entityId.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+    <changeSet author="trongbd" id="v1_20260701_alter_transactions_entityType" onValidationFail="MARK_RAN">
+        <sqlFile
+                dbms="mysql"
+                path="classpath:/db/sources/v1_20260701_alter_transactions_entityType.sql"
+                relativeToChangelogFile="false"/>
+    </changeSet>
+</databaseChangeLog>

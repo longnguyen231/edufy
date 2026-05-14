@@ -1,0 +1,18 @@
+import React from "react";
+
+const useOutsideClick = (callback: (event: MouseEvent) => void) => {
+  const ref = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const handleClick = (event: MouseEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) {
+        callback(event);
+      }
+    };
+    document.addEventListener("click", handleClick, true);
+    return () => {
+      document.removeEventListener("click", handleClick, true);
+    };
+  }, [callback, ref]);
+  return ref;
+};
+export default useOutsideClick;

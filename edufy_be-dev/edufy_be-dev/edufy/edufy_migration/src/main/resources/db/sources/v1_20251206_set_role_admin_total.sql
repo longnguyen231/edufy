@@ -1,0 +1,3 @@
+UPDATE admins
+SET role = 'ADMIN'
+WHERE id = '14391240-3ce1-4e48-8479-0e0e0b005025';

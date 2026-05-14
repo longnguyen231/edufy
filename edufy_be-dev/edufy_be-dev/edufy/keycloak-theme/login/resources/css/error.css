@@ -1,0 +1,72 @@
+.error-box {
+    text-align: center;
+}
+
+.error-content {
+    margin-top: 8px;
+}
+
+.error-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    margin: 0 auto 16px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.error-icon {
+    width: 28px;
+    height: 28px;
+    color: #dc2626;
+}
+
+.error-main-message {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #b91c1c;
+    margin-bottom: 8px;
+}
+
+.error-helper-text {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.error-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.error-btn {
+    margin-bottom: 0; /* override margin-bottom của .btn-primary */
+}
+
+.error-secondary-link {
+    font-size: 0.875rem;
+    color: #6b7280;
+    text-decoration: none;
+}
+
+.error-secondary-link:hover {
+    color: #ea580c;
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .error-icon-wrapper {
+        width: 48px;
+        height: 48px;
+    }
+    .error-icon {
+        width: 24px;
+        height: 24px;
+    }
+}

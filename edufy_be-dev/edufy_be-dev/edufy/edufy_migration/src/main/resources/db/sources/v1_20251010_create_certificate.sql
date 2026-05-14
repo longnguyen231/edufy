@@ -1,0 +1,14 @@
+CREATE TABLE certificates (
+id CHAR(36) NOT NULL PRIMARY KEY,
+code NVARCHAR(100) NULL,
+name NVARCHAR(100) NULL,
+valid_from DATETIME,
+valid_to DATETIME,
+tutor_id CHAR(36),
+created_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+last_modified_date DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+created_by VARCHAR(36),
+last_modified_by VARCHAR(36),
+is_deleted BOOLEAN DEFAULT FALSE,
+CONSTRAINT fk_certificate_tutor FOREIGN KEY (tutor_id) REFERENCES tutors(id)
+);

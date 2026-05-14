@@ -1,0 +1,21 @@
+CREATE TABLE `admins` (
+`id` CHAR(36) NOT NULL,
+`username` VARCHAR(255) NULL,
+`email` VARCHAR(255) NULL,
+`first_name` VARCHAR(255) NULL,
+`last_name` VARCHAR(255) NULL,
+`avatar` VARCHAR(255) NULL,
+`phone_number` NVARCHAR(15) NULL,
+`date_of_birth` DATETIME NULL,
+`address` VARCHAR(100) NULL,
+`gender` INT NULL,
+`role` VARCHAR(30) NULL,
+`created_date` DATETIME NULL,
+`created_by` CHAR(36) NULL,
+`last_modified_date` DATETIME NULL,
+`last_modified_by` VARCHAR(36) NULL,
+`is_deleted` BOOLEAN DEFAULT FALSE,
+`account_id` CHAR(36) NULL,
+PRIMARY KEY (`id`),
+INDEX `idx_admins_role` (`role`)
+);

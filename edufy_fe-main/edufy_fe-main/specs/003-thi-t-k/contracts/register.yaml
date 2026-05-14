@@ -1,0 +1,97 @@
+openapi: 3.0.1
+info:
+  title: Edufy Auth API
+  version: 1.0.0
+paths:
+  /v1/auth/register:
+    post:
+      summary: Tạo tài khoản học sinh Edufy
+      operationId: registerUser
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Đăng ký thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterResponse'
+        '400':
+          description: Dữ liệu không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Email đã tồn tại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Lỗi hệ thống
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    RegisterRequest:
+      type: object
+      required:
+        - email
+        - password
+        - firstName
+        - lastName
+        - phoneNumber
+        - dateOfBirth
+      properties:
+        email:
+          type: string
+          format: email
+          example: hocvien@example.com
+        password:
+          type: string
+          format: password
+          description: ">=8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt"
+        firstName:
+          type: string
+          example: An
+        lastName:
+          type: string
+          example: Nguyễn
+        phoneNumber:
+          type: string
+          example: "+84901234567"
+        dateOfBirth:
+          type: string
+          format: date
+          example: 2010-05-12
+    RegisterResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          example: "Đăng ký thành công. Vui lòng kiểm tra email để kích hoạt tài khoản."
+        nextAction:
+          type: string
+          example: "redirect:/login"
+    ErrorResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          example: "Email đã được sử dụng"
+        code:
+          type: string
+          example: "EMAIL_CONFLICT"

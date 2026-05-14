@@ -1,0 +1,23 @@
+CREATE TABLE payroll_requests (
+id CHAR(36) PRIMARY KEY,
+tutor_id CHAR(36) NOT NULL,
+month INT NOT NULL,
+year INT NOT NULL,
+total_amount DECIMAL(10,2) NOT NULL,
+tutor_reason TEXT NULL,
+admin_reason TEXT NULL,
+status ENUM('PENDING', 'APPROVED', 'REJECTED', 'PAID', 'PENDING_PAYMENT', 'COMPLETED') DEFAULT 'PENDING',
+bank_name VARCHAR(255) NULL,
+account_name VARCHAR(255) NULL,
+account_number VARCHAR(100) NULL,
+bank_bin VARCHAR(50) NULL,
+short_name VARCHAR(100) NULL,
+logo VARCHAR(500) NULL,
+created_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+created_by VARCHAR(36),
+last_modified_date DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+last_modified_by VARCHAR(36),
+is_deleted BOOLEAN DEFAULT FALSE,
+CONSTRAINT fk_payroll_tutor FOREIGN KEY (tutor_id)
+REFERENCES tutors(id)
+);

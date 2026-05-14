@@ -1,0 +1,34 @@
+!**/target/*.jar
+# Build artifacts - giữ lại target/ của các module đã build
+**/target/classes/
+**/target/test-classes/
+**/target/generated-sources/
+**/target/maven-status/
+**/target/surefire-reports/
+
+# IDE files
+**/.idea/
+**/.vscode/
+**/*.iml
+**/.project
+**/.classpath
+**/.settings/
+
+# OS files
+**/.DS_Store
+**/Thumbs.db
+
+# Git
+**/.git/
+**/.gitignore
+
+# Logs
+**/*.log
+**/logs/
+
+# Environment
+**/.env
+**/README.md
+
+# CI/CD files (không cần trong Docker)
+../.gitlab-ci.yml

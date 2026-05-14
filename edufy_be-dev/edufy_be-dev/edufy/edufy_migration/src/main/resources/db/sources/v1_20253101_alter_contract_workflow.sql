@@ -1,0 +1,15 @@
+ALTER TABLE contract
+    ADD COLUMN title VARCHAR(255) NULL AFTER contract_template_id,
+    ADD COLUMN code VARCHAR(50) NULL AFTER title,
+    ADD COLUMN counterparty_id CHAR(36) NULL AFTER contract_type,
+    ADD COLUMN effective_date DATETIME NULL AFTER end_date,
+    ADD COLUMN expires_at DATETIME NULL AFTER effective_date,
+    ADD COLUMN previous_status VARCHAR(20) NULL AFTER contract_status,
+    ADD COLUMN latest_version_id CHAR(36) NULL AFTER signed_pdf_url,
+    ADD COLUMN admin_notes TEXT NULL AFTER term,
+    ADD COLUMN submitted_at DATETIME NULL AFTER admin_notes,
+    ADD COLUMN approved_at DATETIME NULL AFTER submitted_at,
+    ADD COLUMN rejected_reason TEXT NULL AFTER approved_at,
+    ADD COLUMN workflow_lock TINYINT(1) DEFAULT 0 NOT NULL AFTER rejected_reason,
+    ADD INDEX idx_contract_status_updated (contract_status, last_modified_date),
+    ADD INDEX idx_contract_counterparty_status (counterparty_id, contract_status);

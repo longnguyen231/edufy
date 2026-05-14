@@ -1,0 +1,67 @@
+pipeline {
+    agent { label 'edufy' }
+    environment {
+        MAVEN_CLI_OPTS  = '-B -DskipTests'
+        CI_REGISTRY     = 'registry.gitlab.com'
+    }
+    stages {
+        stage('preload-deps') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: '3d5e1cae-8594-4d16-b0e3-4b044bf294a0',
+                        usernameVariable: 'COMMON_REPO_USER',
+                        passwordVariable: 'COMMON_REPO_TOKEN'
+                    ),
+                    usernamePassword(
+                        credentialsId: '3d5e1cae-8594-4d16-b0e3-4b044bf294a0',
+                        usernameVariable: 'DEPLOY_TOKEN_USERNAME',
+                        passwordVariable: 'DEPLOY_TOKEN_PASSWORD'
+                    )
+                ]) {
+                    dir('common-core') {
+                        sh '''
+                          mkdir -p ~/.m2
+
+                          cat > ~/.m2/settings.xml <<EOF
+                          <settings>
+                            <servers>
+                              <server>
+                                <id>deploy-lib</id>
+                                <username>${DEPLOY_TOKEN_USERNAME}</username>
+                                <password>${DEPLOY_TOKEN_PASSWORD}</password>
+                              </server>
+                              <server>
+                                <id>gitlab-maven</id>
+                                <username>${COMMON_REPO_USER}</username>
+                                <password>${COMMON_REPO_TOKEN}</password>
+                              </server>
+                            </servers>
+                          </settings>
+EOF
+
+                          mvn dependency:go-offline -B
+                        '''
+                    }
+                }
+            }
+        }
+        stage('build') {
+            steps {
+                dir('common-core') {
+                    sh "mvn ${MAVEN_CLI_OPTS} clean install"
+                }
+            }
+        }
+        stage('deploy') {
+            steps {
+                 dir('common-core') {
+                    sh '''
+                        echo "Deploying parent module common..."
+                        mvn deploy -DskipTests -X
+                    '''
+                 }
+            }
+        }
+    }
+}

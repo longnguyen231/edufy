@@ -1,0 +1,178 @@
+spring:
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Asia/Ho_Chi_Minh
+  web:
+    resources:
+      add-mappings: false
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3307/edufy?serverTimezone=Asia/Ho_Chi_Minh}
+    username: ${SPRING_DATASOURCE_USERNAME:admin}
+    password: ${SPRING_DATASOURCE_PASSWORD:password}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME:com.mysql.cj.jdbc.Driver}
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Ho_Chi_Minh
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: ${KAFKA_PRODUCER_KEY_SERIALIZER:org.apache.kafka.common.serialization.StringSerializer}
+      value-serializer: ${KAFKA_PRODUCER_VALUE_SERIALIZER:org.springframework.kafka.support.serializer.JsonSerializer}
+      properties:
+        spring.json.add.type.headers: true
+    consumer:
+      key-deserializer: ${KAFKA_CONSUMER_KEY_DESERIALIZER:org.apache.kafka.common.serialization.StringDeserializer}
+      value-deserializer: ${KAFKA_CONSUMER_VALUE_DESERIALIZER:org.springframework.kafka.support.serializer.JsonDeserializer}
+      properties:
+        spring.json.trusted.packages: "*"
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8080/realms/edufy}
+          jwk-set-uri: ${OAUTH2_JWK_SET_URI:http://localhost:8080/realms/edufy/protocol/openid-connect/certs}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+
+
+
+oauth2:
+  client-id: ${OAUTH2_CLIENT_ID:edufy}
+  client-secret: ${OAUTH2_CLIENT_SECRET:lVnRzhHADwJUawTOF8jusWeUzBBNT189}
+  redirect-uri: ${OAUTH2_REDIRECT_URI:http://localhost:3000/callback}
+  token-url: ${OAUTH2_TOKEN_URL:http://localhost:8080/realms/edufy/protocol/openid-connect/token}
+  authorize-url: ${OAUTH2_AUTHORIZE_URL:http://localhost:8080/realms/edufy/protocol/openid-connect/auth}
+  revoke_url: ${OAUTH2_REVOKE_URL:http://localhost:8080/realms/edufy/protocol/openid-connect/revoke}
+
+keycloak:
+  auth-server-url: ${KEYCLOAK_AUTH_SERVER_URL:http://localhost:8080}
+  realm: ${KEYCLOAK_REALM:edufy}
+  admin-client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:admin-cli}
+  client-id: ${KEYCLOAK_CLIENT_ID:edufy}
+  username: ${KEYCLOAK_USERNAME:admin}
+  password: ${KEYCLOAK_PASSWORD:password}
+  admin-realm: ${KEYCLOAK_ADMIN_REALM:master}
+  admin-service-client-id: ${KEYCLOAK_ADMIN_SERVICE_CLIENT_ID:edufy-admin-service}
+  admin-service-client-secret: ${KEYCLOAK_ADMIN_SERVICE_CLIENT_SECRET:G3OxmlRxbuGqGZXuli1ujUh7rAavGyhe}
+  admin-role-name: ${KEYCLOAK_ADMIN_ROLE_NAME:admin}
+edufy:
+  api:
+    url: ${EDUFY_API_URL:http://localhost:8085}
+  contract:
+    template-id: 12a82f9c-5682-4a3e-95c5-b2bd5681e561
+    url: ${EDUFY_CONTRACT_URL:http://localhost:3000}
+    link-ttl-hours: ${EDUFY_CONTRACT_LINK_TTL_HOURS:72}
+    tutor:
+      template-code: TUTOR_CONTRACT_V1
+      template-id: ${edufy.contract.template-id:}
+      template-title: Hợp đồng gia sư
+      template-path: templates/contract/tutor_contract_template.html
+      party-a:
+        name: Công ty Cổ phần Edufy
+        representative: Nguyễn Văn A
+        address: 123 Nguyễn Trãi, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh
+        phone: 0909 000 000
+        location: Thành phố Hồ Chí Minh
+      contract-defaults:
+        subjects: Toán / Tiếng Anh
+        class-level: 10
+        student-name: Học viên gia đình bên A
+        schedule: Thứ 2 - 4 - 6 (18h00 - 19h30)
+        rate: 500.000
+        payment-method: Chuyển khoản
+        duration-months: 3
+      signature-placeholders:
+        - template-code: TUTOR_CONTRACT_V1
+          role: PARTY_B_TUTOR
+          signer-role: TUTOR
+          page-number: 3
+          x: 0.62
+          y: 0.12
+          width: 0.25
+          height: 0.14
+          placeholder-text: "Chữ ký của gia sư"
+        - template-code: TUTOR_CONTRACT_V1
+          role: PARTY_A_REPRESENTATIVE
+          signer-role: COUNTERPARTY
+          page-number: 2
+          x: 0.12
+          y: 0.25
+          width: 0.25
+          height: 0.14
+          placeholder-text: "Edufy"
+
+aws:
+  s3:
+    bucket: ${AWS_S3_BUCKET:}
+    region: ${AWS_S3_REGION:}
+    key-prefix: ${AWS_S3_KEY_PREFIX:}
+    presign-expiration: ${AWS_S3_PRESIGN_EXPIRATION:PT15M}
+    public-url: ${AWS_S3_PUBLIC_URL:}
+    access-key-id: ${AWS_S3_ACCESS_KEY_ID:}
+    secret-access-key: ${AWS_S3_SECRET_ACCESS_KEY:}
+    session-token: ${AWS_S3_SESSION_TOKEN:}
+    public-read-prefix: ${AWS_S3_PUBLIC_PREFIX:}
+    manage-public-policy: ${AWS_S3_MANAGE_PUBLIC_POLICY:false}
+  personalize:
+    region: ${AWS_PERSONALIZE_REGION:}
+    access-key-id: ${AWS_S3_ACCESS_KEY_ID:}
+    secret-access-key: ${AWS_S3_SECRET_ACCESS_KEY:}
+    session-token: ${AWS_PERSONALIZE_SESSION_TOKEN:}
+    role-arn: ${AWS_PERSONALIZE_ROLE_ARN:}
+    dataset-group-arn: ${AWS_PERSONALIZE_DATASET_GROUP_ARN:}
+    interaction-dataset-arn: ${AWS_PERSONALIZE_INTERACTION_DATASET_ARN:}
+    template-bucket: ${AWS_PERSONALIZE_TEMPLATE_BUCKET:}
+    tracking-id: ${AWS_PERSONALIZE_TRACKING_ID:}
+    event-tracker-arn: ${AWS_PERSONALIZE_EVENT_TRACKER_ARN:}
+    up-campaign-arn:
+      A: ${AWS_PERSONALIZE_UP_CAMPAIGN_ARN_A:}
+      B: ${AWS_PERSONALIZE_UP_CAMPAIGN_ARN_B:}
+    pr-campaign-arn:
+      A: ${AWS_PERSONALIZE_PR_CAMPAIGN_ARN_A:}
+      B: ${AWS_PERSONALIZE_PR_CAMPAIGN_ARN_B:}
+    up-solution-arn:
+      A: ${AWS_PERSONALIZE_UP_SOLUTION_ARN_A:}
+      B: ${AWS_PERSONALIZE_UP_SOLUTION_ARN_B:}
+    pr-solution-arn:
+      A: ${AWS_PERSONALIZE_PR_SOLUTION_ARN_A:}
+      B: ${AWS_PERSONALIZE_PR_SOLUTION_ARN_B:}
+    item-dataset-arn: ${AWS_PERSONALIZE_ITEM_DATASET_ARN:}
+    user-dataset-arn: ${AWS_PERSONALIZE_USER_DATASET_ARN:}
+    filter-arn: ${AWS_PERSONALIZE_FILTER_ARN:}
+
+app:
+  kafka:
+    personalize:
+      topic: ${KAFKA_TOPIC_PERSONALIZE_INTERACTIONS:personalize-interactions}
+      group-id: ${KAFKA_GROUP_PERSONALIZE_INTERACTIONS:personalize-interactions-consumer}
+
+qrcode:
+  url: ${QRCODE_GEN_URL:https://api.vietqr.io/v2/generate}
+  session-account-no: ${SESSION_ACCOUNT_NO:22846041}
+  session-account-name: ${SESSION_ACCOUNT_NAME:Bui Duc Trong}
+  subscription-account-no: ${SUBSCRIPTION_ACCOUNT_NO:22567171}
+  subscription-account-name: ${SUBSCRIPTION_ACCOUNT_NAME:Le Nhat Minh Khoi}
+  acq-id: ${ACQID:970416}
+  format: ${QRCODE_FORMAT:text}
+  template: ${QRCODE_TEMPLATE:compact2}
+
+#logging:
+#  level:
+#    root: DEBUG
+
+server:
+  port: 8085

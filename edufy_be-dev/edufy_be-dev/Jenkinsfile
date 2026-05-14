@@ -1,0 +1,223 @@
+pipeline {
+    agent { label 'edufy' }
+    environment {
+        MAVEN_CLI_OPTS  = '-B -DskipTests'
+        CI_REGISTRY     = 'registry.gitlab.com'
+        CI_REGISTRY_IMAGE = 'registry.gitlab.com/sep490_g105-capsule-fall-25/edufy_be'
+        IMAGE_APP       = "${CI_REGISTRY_IMAGE}/edufy_app"
+        IMAGE_WORKER    = "${CI_REGISTRY_IMAGE}/edufy_worker"
+        IMAGE_MIGRATION = "${CI_REGISTRY_IMAGE}/edufy_migration"
+    }
+    stages {
+        stage('prep') {
+            steps {
+                deleteDir()
+                checkout scm
+            }
+        }
+        stage('preload-deps') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'gitlab-user',
+                        usernameVariable: 'COMMON_REPO_USER',
+                        passwordVariable: 'COMMON_REPO_TOKEN'
+                    ),
+                    usernamePassword(
+                        credentialsId: 'gitlab-user',
+                        usernameVariable: 'DEPLOY_TOKEN_USERNAME',
+                        passwordVariable: 'DEPLOY_TOKEN_PASSWORD'
+                    )
+                ]) {
+                    dir('edufy') {
+                        sh '''
+                          mkdir -p ~/.m2
+
+                          cat > ~/.m2/settings.xml <<EOF
+                          <settings>
+                            <servers>
+                              <server>
+                                <id>deploy-lib</id>
+                                <username>${DEPLOY_TOKEN_USERNAME}</username>
+                                <password>${DEPLOY_TOKEN_PASSWORD}</password>
+                              </server>
+                              <server>
+                                <id>gitlab-maven</id>
+                                <username>${COMMON_REPO_USER}</username>
+                                <password>${COMMON_REPO_TOKEN}</password>
+                              </server>
+                            </servers>
+                          </settings>
+EOF
+
+                          mvn dependency:go-offline -B
+                        '''
+                    }
+                }
+            }
+        }
+        stage('build') {
+            steps {
+                dir('edufy') {
+                    sh "mvn ${MAVEN_CLI_OPTS} clean install"
+                }
+            }
+        }
+        stage('docker-build') {
+           when {
+               anyOf {
+                   expression { env.gitlabSourceBranch  == 'staging' }
+                   expression { env.gitlabSourceBranch  == 'main' }
+                   expression { env.gitlabTargetBranch == 'staging' }
+                   expression { env.gitlabTargetBranch == 'main' }
+               }
+           }
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'gitlab-user',
+                        usernameVariable: 'CI_REGISTRY_USER',
+                        passwordVariable: 'CI_REGISTRY_PASSWORD'
+                    )
+                ])
+                {
+                    sh '''
+                        echo "Deploying parent module edufy..."
+                        mvn clean deploy -DskipTests -X
+
+                        echo "${CI_REGISTRY_PASSWORD}" | docker login -u "${CI_REGISTRY_USER}" --password-stdin "${CI_REGISTRY}"
+                        BRANCH="${BRANCH_NAME:-$GIT_BRANCH}"
+                        BRANCH="${BRANCH#origin/}"
+                        BRANCH="${BRANCH#refs/heads/}"
+                        BRANCH_SAFE=$(echo "$BRANCH" | tr '/+' '--')
+                        SHORT_SHA=$(echo "$GIT_COMMIT" | cut -c1-7)
+                        IMAGE_TAG="${BRANCH_SAFE}-${SHORT_SHA}"
+
+                        # App
+                        docker build \
+                          -t "${IMAGE_APP}:${IMAGE_TAG}" \
+                          -f edufy/edufy_application/Dockerfile \
+                          edufy/edufy_application/
+                        docker push "${IMAGE_APP}:${IMAGE_TAG}"
+
+                        # Worker
+                        docker build \
+                          -t "${IMAGE_WORKER}:${IMAGE_TAG}" \
+                          -f edufy/edufy_worker/Dockerfile \
+                          edufy/edufy_worker/
+                        docker push "${IMAGE_WORKER}:${IMAGE_TAG}"
+
+                        # Migration
+                        docker build \
+                          -t "${IMAGE_MIGRATION}:${IMAGE_TAG}" \
+                          -f edufy/edufy_migration/Dockerfile \
+                          edufy/edufy_migration/
+                        docker push "${IMAGE_MIGRATION}:${IMAGE_TAG}"
+
+                        if [ "${BRANCH_NAME}" = "staging" ]; then
+                          for image in "${IMAGE_APP}" "${IMAGE_WORKER}" "${IMAGE_MIGRATION}"; do
+                            docker tag "${image}:${IMAGE_TAG}" "${image}:staging"
+                            docker push "${image}:staging"
+                          done
+                        fi
+
+                        if [ "${BRANCH_NAME}" = "main" ]; then
+                          for image in "${IMAGE_APP}" "${IMAGE_WORKER}" "${IMAGE_MIGRATION}"; do
+                            docker tag "${image}:${IMAGE_TAG}" "${image}:main"
+                            docker push "${image}:main"
+                          done
+                        fi
+                    '''
+                }
+            }
+        }
+        stage('deploy-staging') {
+            when {
+                anyOf {
+                    expression { env.gitlabSourceBranch == 'staging' }
+                    expression { env.gitlabTargetBranch == 'staging' }
+                }
+            }
+            steps {
+                input message: 'Deploy to STAGING?', ok: 'Deploy'
+                withCredentials([
+                    file(credentialsId: 'env-staging-file', variable: 'STAGING_ENV_FILE'),
+                    usernamePassword(
+                        credentialsId: 'gitlab-user',
+                        usernameVariable: 'CI_REGISTRY_USER',
+                        passwordVariable: 'CI_REGISTRY_PASSWORD'
+                    ),
+                    usernamePassword(
+                        credentialsId: 'gitlab-user',
+                        usernameVariable: 'GITLAB_USER',
+                        passwordVariable: 'GITLAB_TOKEN'
+                    ),
+                    sshUserPrivateKey(
+                        credentialsId: 'staging-ssh',
+                        keyFileVariable: 'SSH_KEY',
+                        usernameVariable: 'SSH_USER'
+                    ),
+                    string(
+                        credentialsId: 'vps-public-ip',
+                        variable: 'VPS_PUBLIC_IP'
+                    )
+                ]){
+                    sh '''
+                        set -eu
+
+                        if [ -z "${STAGING_ENV_FILE:-}" ]; then
+                            echo "STAGING_ENV_FILE is required for staging deploy" >&2
+                            exit 1
+                        fi
+
+                        STAGING_ENV_FILE_B64=$(base64 "$STAGING_ENV_FILE" | tr -d '\\n')
+
+                        set +u
+                        ssh \
+                           -o StrictHostKeyChecking=no \
+                           -o UserKnownHostsFile=/dev/null \
+                           -i "$SSH_KEY" -p 22 \
+                           "$SSH_USER@$VPS_PUBLIC_IP" \
+                           GITLAB_USER="$GITLAB_USER" \
+                           GITLAB_TOKEN="$GITLAB_TOKEN" \
+                           CI_REGISTRY_USER="$CI_REGISTRY_USER" \
+                           CI_REGISTRY_PASSWORD="$CI_REGISTRY_PASSWORD" \
+                           CI_REGISTRY="$CI_REGISTRY" \
+                           STAGING_ENV_FILE_B64="$STAGING_ENV_FILE_B64" \
+                           bash -s << 'EOS'
+set -euo pipefail
+
+REPO="$HOME/edufy_be"
+if [ ! -d "$REPO/.git" ]; then
+  echo 'Cloning repository...'
+  git clone "https://$GITLAB_USER:$GITLAB_TOKEN@gitlab.com/sep490_g105-capsule-fall-25/edufy_be.git" "$REPO"
+else
+  cd "$REPO"
+  echo 'Syncing staging branch...'
+  git fetch origin staging
+  git checkout staging
+  git reset --hard origin/staging
+fi
+
+
+cd "$REPO/edufy"
+printf '%s' "$STAGING_ENV_FILE_B64" | base64 -d > .env.staging
+
+echo 'Logging into registry...'
+docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+
+echo 'Pulling latest images...'
+docker compose -f docker-compose.yml -f docker-compose.override.staging.yml --env-file .env.staging pull
+
+echo 'Building keycloak provider...'
+docker compose -f docker-compose.yml -f docker-compose.override.staging.yml --env-file .env.staging build keycloak-provider
+
+echo 'Running docker compose...'
+docker compose -f docker-compose.yml -f docker-compose.override.staging.yml --env-file .env.staging up -d --force-recreate --remove-orphans
+EOS
+                    '''
+                }
+            }
+        }
+    }
+}

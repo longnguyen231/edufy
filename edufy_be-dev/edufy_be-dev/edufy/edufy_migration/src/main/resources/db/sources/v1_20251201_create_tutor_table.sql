@@ -1,0 +1,23 @@
+CREATE TABLE tutors (
+id CHAR(36) NOT NULL PRIMARY KEY,
+username VARCHAR(255) NULL,
+email VARCHAR(255) NULL,
+first_name NVARCHAR(255),
+last_name NVARCHAR(255),
+date_of_birth DATETIME,
+phone_number VARCHAR(15),
+address NVARCHAR(100),
+gender INT,
+description TEXT NULL,
+avatar VARCHAR(255) NULL,
+cv_url VARCHAR(255) NULL,
+status ENUM('PENDING','ACTIVE','SUSPENDED','BANNED') NOT NULL DEFAULT 'PENDING',
+banned_until DATETIME NULL,
+created_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+last_modified_date DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+created_by VARCHAR(36),
+last_modified_by VARCHAR(36),
+is_deleted BOOLEAN DEFAULT FALSE,
+is_verified BOOLEAN DEFAULT FALSE,
+account_id CHAR(36) NULL
+);

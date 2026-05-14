@@ -1,0 +1,225 @@
+openapi: 3.0.3
+info:
+  title: Tutor Registration & OTP Flow
+  version: 1.0.0
+  description: API hợp tác giữa frontend và backend cho luồng đăng ký gia sư xác thực email.
+servers:
+  - url: https://api.edufy.local/v1
+paths:
+  /auth/tutor/register:
+    post:
+      summary: Tạo hồ sơ gia sư chờ xác thực email
+      tags: [TutorAuth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TutorRegistrationPayload'
+      responses:
+        '200':
+          description: Đã ghi nhận yêu cầu và gửi OTP
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessMessageResponse'
+        '400':
+          description: Dữ liệu không hợp lệ hoặc email đã tồn tại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /otp/tutor/send:
+    post:
+      summary: Gửi hoặc gửi lại mã OTP
+      tags: [TutorAuth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendOtpPayload'
+      responses:
+        '200':
+          description: OTP đã gửi kèm metadata thời hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtpDispatchedResponse'
+  /otp/tutor/verify:
+    post:
+      summary: Xác thực mã OTP đăng ký gia sư
+      tags: [TutorAuth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpPayload'
+      responses:
+        '200':
+          description: OTP hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessMessageResponse'
+        '409':
+          description: Sai mã hoặc đã hết lượt thử / hết hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /auth/tutor/token:
+    post:
+      summary: Hoàn tất xác thực email và phát hành token
+      tags: [TutorAuth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                authorizationCode:
+                  type: string
+                  description: Mã OTP đã xác minh
+              required: [email, authorizationCode]
+      responses:
+        '200':
+          description: Trả về cặp access/refresh token cùng thông tin hồ sơ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TutorTokenResponse'
+        '401':
+          description: OTP chưa được xác thực hoặc đã hết hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /auth/refresh-token:
+    post:
+      summary: Làm mới access token cho gia sư
+      tags: [TutorAuth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refreshToken:
+                  type: string
+              required: [refreshToken]
+      responses:
+        '200':
+          description: Trả về access token mới
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TutorTokenResponse'
+
+components:
+  schemas:
+    TutorRegistrationPayload:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        phone:
+          type: string
+        dateOfBirth:
+          type: string
+          format: date
+      required: [email, password, firstName, lastName, phone, dateOfBirth]
+    SendOtpPayload:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        type:
+          type: string
+          enum: [REGISTER]
+      required: [email, type]
+    VerifyOtpPayload:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        code:
+          type: string
+        type:
+          type: string
+          enum: [REGISTER]
+      required: [email, code, type]
+    SuccessMessageResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: success
+        message:
+          type: string
+      required: [status, message]
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: error
+        message:
+          type: string
+        metadata:
+          type: object
+          properties:
+            code:
+              type: integer
+            retryAfter:
+              type: string
+              format: date-time
+            attemptsLeft:
+              type: integer
+    OtpDispatchedResponse:
+      allOf:
+        - $ref: '#/components/schemas/SuccessMessageResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                expiresAt:
+                  type: string
+                  format: date-time
+                resendRemaining:
+                  type: integer
+    TutorTokenResponse:
+      type: object
+      properties:
+        status:
+          type: string
+        data:
+          type: object
+          properties:
+            accessToken:
+              type: string
+            refreshToken:
+              type: string
+            role:
+              type: string
+              example: TUTOR_PENDING_CV
+            fullName:
+              type: string
+      required: [status, data]
+

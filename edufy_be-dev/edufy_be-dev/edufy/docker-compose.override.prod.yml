@@ -1,0 +1,44 @@
+version: "3.8"
+
+services:
+  edufy_app:
+    image: ${IMAGE_APP}:main
+    container_name: edufy_app_prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SERVER_PORT: 8085
+      SERVER_ADDRESS: 0.0.0.0
+      DB_HOST: ${PROD_DB_HOST}
+      DB_PORT: ${PROD_DB_PORT}
+      DB_NAME: ${PROD_DB_NAME}
+      DB_USER: ${PROD_DB_USER}
+      DB_PASS: ${PROD_DB_PASS}
+    ports:
+      - "8085:8085"
+    restart: always
+
+  edufy_worker:
+    image: ${IMAGE_WORKER}:main
+    container_name: edufy_worker_prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SERVER_ADDRESS: 0.0.0.0
+      DB_HOST: ${PROD_DB_HOST}
+      DB_PORT: ${PROD_DB_PORT}
+      DB_NAME: ${PROD_DB_NAME}
+      DB_USER: ${PROD_DB_USER}
+      DB_PASS: ${PROD_DB_PASS}
+    restart: always
+
+  edufy_migration:
+    image: ${IMAGE_MIGRATION}:main
+    container_name: edufy_migration_prod
+    restart: "no"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SERVER_ADDRESS: 0.0.0.0
+      DB_HOST: ${PROD_DB_HOST}
+      DB_PORT: ${PROD_DB_PORT}
+      DB_NAME: ${PROD_DB_NAME}
+      DB_USER: ${PROD_DB_USER}
+      DB_PASS: ${PROD_DB_PASS}

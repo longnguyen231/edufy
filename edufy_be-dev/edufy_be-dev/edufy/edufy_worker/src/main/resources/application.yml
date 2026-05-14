@@ -1,0 +1,118 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3307/edufy}
+    username: ${SPRING_DATASOURCE_USERNAME:admin}
+    password: ${SPRING_DATASOURCE_PASSWORD:password}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME:com.mysql.cj.jdbc.Driver}
+
+  mail:
+    host: ${WORKER_MAIL_HOST:smtp.gmail.com}
+    port: ${WORKER_MAIL_PORT:587}
+    username: ${WORKER_MAIL_USERNAME:ductrongb89@gmail.com}
+    password: ${WORKER_MAIL_PASSWORD:wjei ayoj exre xfwd}
+
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+    default-encoding: UTF-8
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8080/realms/edufy}
+          jwk-set-uri: ${OAUTH2_JWK_SET_URI:http://localhost:8080/realms/edufy/protocol/openid-connect/certs}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      key-deserializer: ${KAFKA_CONSUMER_KEY_DESERIALIZER:org.apache.kafka.common.serialization.StringDeserializer}
+      value-deserializer: ${KAFKA_CONSUMER_VALUE_DESERIALIZER:org.springframework.kafka.support.serializer.JsonDeserializer}
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.value.default.type: com.vn.edufy.business.dto.aws.UserEvent
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+keycloak:
+  auth-server-url: ${KEYCLOAK_AUTH_SERVER_URL:http://localhost:8080}
+  realm: ${KEYCLOAK_REALM:edufy}
+  admin-client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:admin-cli}
+  client-id: ${KEYCLOAK_CLIENT_ID:edufy}
+  username: ${KEYCLOAK_USERNAME:admin}
+  password: ${KEYCLOAK_PASSWORD:password}
+  admin-realm: ${KEYCLOAK_ADMIN_REALM:master}
+  admin-service-client-id: ${KEYCLOAK_ADMIN_SERVICE_CLIENT_ID:edufy-admin-service}
+  admin-service-client-secret: ${KEYCLOAK_ADMIN_SERVICE_CLIENT_SECRET:ZfESAUDb7k30QSteNqVJwuF5Hmelx6or}
+  admin-role-name: ${KEYCLOAK_ADMIN_ROLE_NAME:admin}
+app:
+  kafka:
+    personalize:
+      topic: ${KAFKA_TOPIC_PERSONALIZE_INTERACTIONS:personalize-interactions}
+      group-id: ${KAFKA_GROUP_PERSONALIZE_INTERACTIONS:personalize-interactions-consumer}
+  personalize:
+    tools:
+      solution-update:
+        events:
+          - event-type: PURCHASE
+            weight: 0.9
+            event-value-threshold:
+          - event-type: VIEW_ITEM
+            weight: 0.5
+            event-value-threshold:
+          - event-type: VIEW_DETAIL
+            weight: 0.6
+            event-value-threshold:
+          - event-type: ADD_TO_CART
+            weight: 0.8
+            event-value-threshold:
+          - event-type: RATE_ITEM
+            weight: 0.7
+            event-value-threshold: 5.0
+          - event-type: FEEDBACK
+            weight: 0.7
+            event-value-threshold:
+
+aws:
+  s3:
+    bucket: ${AWS_S3_BUCKET:} # set this value by .env
+    region: ${AWS_S3_REGION:}
+    key-prefix: ${AWS_S3_KEY_PREFIX:}
+    presign-expiration: ${AWS_S3_PRESIGN_EXPIRATION:PT15M}
+    access-key-id: ${AWS_S3_ACCESS_KEY_ID:} # set this value by .env
+    secret-access-key: ${AWS_S3_SECRET_ACCESS_KEY:} # set this value by .env
+    manage-public-policy: ${AWS_S3_MANAGE_PUBLIC_POLICY:false}
+  personalize:
+    region: ${AWS_PERSONALIZE_REGION:}
+    access-key-id: ${AWS_S3_ACCESS_KEY_ID:} # set this value by .env
+    secret-access-key: ${AWS_S3_SECRET_ACCESS_KEY:} # set this value by .env
+    session-token: ${AWS_PERSONALIZE_SESSION_TOKEN:}
+    role-arn: ${AWS_PERSONALIZE_ROLE_ARN:}
+    dataset-group-arn: ${AWS_PERSONALIZE_DATASET_GROUP_ARN:}
+    interaction-dataset-arn: ${AWS_PERSONALIZE_INTERACTION_DATASET_ARN:}
+    template-bucket: ${AWS_PERSONALIZE_TEMPLATE_BUCKET:}
+    tracking-id: ${AWS_PERSONALIZE_TRACKING_ID:}
+    event-tracker-arn: ${AWS_PERSONALIZE_EVENT_TRACKER_ARN:}
+    up-campaign-arn:
+      A: ${AWS_PERSONALIZE_UP_CAMPAIGN_ARN_A:}
+      B: ${AWS_PERSONALIZE_UP_CAMPAIGN_ARN_B:}
+    pr-campaign-arn:
+      A: ${AWS_PERSONALIZE_PR_CAMPAIGN_ARN_A:}
+      B: ${AWS_PERSONALIZE_PR_CAMPAIGN_ARN_B:}
+    up-solution-arn:
+      A: ${AWS_PERSONALIZE_UP_SOLUTION_ARN_A:}
+      B: ${AWS_PERSONALIZE_UP_SOLUTION_ARN_B:}
+    pr-solution-arn:
+      A: ${AWS_PERSONALIZE_PR_SOLUTION_ARN_A:}
+      B: ${AWS_PERSONALIZE_PR_SOLUTION_ARN_B:}
+    item-dataset-arn: ${AWS_PERSONALIZE_ITEM_DATASET_ARN:}
+    user-dataset-arn: ${AWS_PERSONALIZE_USER_DATASET_ARN:}
+    filter-arn: ${AWS_PERSONALIZE_FILTER_ARN:}
+
+server:
+  port: 8088

@@ -1,0 +1,12 @@
+CREATE TABLE subjects (
+id CHAR(36) PRIMARY KEY,
+name NVARCHAR(50) NULL,
+title NVARCHAR(100),
+grade_id CHAR(36),
+created_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+created_by VARCHAR(36),
+last_modified_date DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+last_modified_by VARCHAR(36),
+is_deleted BOOLEAN DEFAULT FALSE,
+CONSTRAINT fk_subject_grade FOREIGN KEY (grade_id) REFERENCES grades(id)
+);

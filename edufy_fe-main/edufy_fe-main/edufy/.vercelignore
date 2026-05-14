@@ -1,0 +1,12 @@
+# Ignore dependencies
+node_modules
+*.log
+
+# Ignore local env files
+.env.local
+.env.development
+.env.test
+
+# Ignore build output
+.next
+out

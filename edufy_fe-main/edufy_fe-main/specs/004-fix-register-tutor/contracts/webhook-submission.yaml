@@ -1,0 +1,85 @@
+openapi: 3.1.0
+info:
+  title: Webhook Nhận CV Gia sư
+  version: 1.1.0
+paths:
+  /webhook-test/c99bf19d-ae40-40ef-a84a-50a3284b0cb7:
+    post:
+      summary: Nhận CV và trả dữ liệu trích xuất cho quy trình xác nhận
+      description: Endpoint do bộ phận vận hành cung cấp; nhận tệp CV từ frontend và trả về JSON trích xuất để gia sư kiểm tra.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - cvFile
+              properties:
+                cvFile:
+                  type: string
+                  format: binary
+                  description: Tệp CV cuối cùng (PDF/DOCX/DOC ≤ 10 MB).
+      responses:
+        '200':
+          description: Trích xuất thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - missingFields
+                  - warnings
+                  - processedAt
+                properties:
+                  data:
+                    type: object
+                    description: Các trường trích xuất được từ CV.
+                    additionalProperties: false
+                    properties:
+                      firstName:
+                        type: string
+                      lastName:
+                        type: string
+                      dateOfBirth:
+                        type: string
+                        format: date
+                      gender:
+                        type: string
+                        enum: [male, female, other, prefer_not_to_say]
+                      email:
+                        type: string
+                        format: email
+                      phoneNumber:
+                        type: string
+                      address:
+                        type: string
+                      strengths:
+                        type: string
+                      weaknesses:
+                        type: string
+                  missingFields:
+                    type: array
+                    description: Danh sách trường chưa trích xuất được (frontend cần yêu cầu người dùng bổ sung).
+                    items:
+                      type: string
+                      enum:
+                        [firstName, lastName, dateOfBirth, gender, email, phoneNumber, address, strengths, weaknesses]
+                  warnings:
+                    type: array
+                    description: Các cảnh báo (ví dụ nghi ngờ định dạng, dữ liệu mâu thuẫn) hiển thị cho người dùng.
+                    items:
+                      type: string
+                  processedAt:
+                    type: string
+                    format: date-time
+                    description: Thời điểm webhook xử lý CV.
+        '400':
+          description: Payload thiếu `cvFile` hoặc sai định dạng
+        '415':
+          description: Định dạng tệp không được hỗ trợ
+        '500':
+          description: Lỗi xử lý nội bộ khi trích xuất CV
+      tags:
+        - Webhook

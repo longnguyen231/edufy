@@ -1,0 +1,277 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Edufy Personalize bootstrap resources.
+  Provisions S3 bucket, IAM role, dataset group, schemas, datasets, and optional solutions
+  for User-Personalization-v2 and Personalized-Ranking-v2.
+
+Parameters:
+  ProjectName:
+    Type: String
+    Description: Common prefix for Personalize resources (e.g. edufy)
+
+  Environment:
+    Type: String
+    Default: dev
+    AllowedPattern: '^[a-z0-9\-]+$'
+    Description: Environment name (e.g. dev, staging, prod)
+
+  RawDataBucketName:
+    Type: String
+    AllowedPattern: '^[a-z0-9.-]{3,63}$'
+    Description: S3 bucket that stores exported interactions
+
+  # Solution recipes (leave blank to skip creating that solution)
+  UserPersonalizationRecipeArn:
+    Type: String
+    Default: "arn:aws:personalize:::recipe/aws-user-personalization-v2"
+    Description: Recipe ARN for User-Personalization-v2 solution; blank to skip
+
+  PersonalizedRankingRecipeArn:
+    Type: String
+    Default: "arn:aws:personalize:::recipe/aws-personalized-ranking-v2"
+    Description: Recipe ARN for Personalized-Ranking-v2 solution; blank to skip
+
+Conditions:
+  CreateUPSolution: !Not [ !Equals [ !Ref UserPersonalizationRecipeArn, "" ] ]
+  CreatePRSolution: !Not [ !Equals [ !Ref PersonalizedRankingRecipeArn, "" ] ]
+
+Resources:
+  RawDataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref RawDataBucketName
+      VersioningConfiguration: { Status: Enabled }
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins: [ '*' ]
+            AllowedMethods: [ GET, PUT, HEAD ]
+            AllowedHeaders: [ '*' ]
+            ExposedHeaders: [ ETag ]
+            MaxAge: 300
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+
+  RawDataBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref RawDataBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: EnforceTls
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource:
+              - !Sub arn:aws:s3:::${RawDataBucketName}
+              - !Sub arn:aws:s3:::${RawDataBucketName}/*
+            Condition:
+              Bool: { aws:SecureTransport: false }
+
+          - Sid: AllowPersonalizeAccess
+            Effect: Allow
+            Principal:
+              AWS: !GetAtt PersonalizeServiceRole.Arn
+            Action: [ s3:GetObject, s3:ListBucket, s3:PutObject ]
+            Resource:
+              - !Sub arn:aws:s3:::${RawDataBucketName}
+              - !Sub arn:aws:s3:::${RawDataBucketName}/*
+
+          - Sid: AllowPersonalizeServiceAccess
+            Effect: Allow
+            Principal:
+              Service: personalize.amazonaws.com
+            Action: [ s3:GetObject, s3:ListBucket, s3:PutObject ]
+            Resource:
+              - !Sub arn:aws:s3:::${RawDataBucketName}
+              - !Sub arn:aws:s3:::${RawDataBucketName}/*
+
+          - Sid: AllowPublicReadGetObject
+            Effect: Allow
+            Principal: '*'
+            Action: [ s3:GetObject ]
+            Resource:
+              - !Sub arn:aws:s3:::${RawDataBucketName}/*
+
+  PersonalizeServiceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub ${ProjectName}-${Environment}-personalize-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: personalize.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AmazonPersonalizeFullAccess
+      Policies:
+        - PolicyName: PersonalizeS3Access
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [ s3:GetObject, s3:ListBucket, s3:PutObject ]
+                Resource:
+                  - !Sub arn:aws:s3:::${RawDataBucketName}
+                  - !Sub arn:aws:s3:::${RawDataBucketName}/*
+
+  InteractionsSchema:
+    Type: AWS::Personalize::Schema
+    Properties:
+      Name: !Sub ${ProjectName}-${Environment}-interactions-schema
+      Schema: |-
+        {
+          "type": "record",
+          "name": "Interactions",
+          "namespace": "com.amazonaws.personalize.schema",
+          "fields": [
+            { "name": "USER_ID", "type": "string" },
+            { "name": "ITEM_ID", "type": "string" },
+            { "name": "EVENT_TYPE", "type": "string" },
+            { "name": "TIMESTAMP", "type": "long" },
+            { "name": "EVENT_VALUE", "type": ["null", "float"], "default": null },
+            { "name": "SESSION_ID", "type": ["null", "string"], "categorical": true, "default": null },
+            { "name": "SUBJECT_ID", "type": ["null", "string"], "categorical": true, "default": null },
+            { "name": "GRADE_ID", "type": ["null", "string"], "categorical": true, "default": null }
+          ],
+          "version": "1.0"
+        }
+
+  ItemsSchema:
+    Type: AWS::Personalize::Schema
+    Properties:
+      Name: !Sub ${ProjectName}-${Environment}-items-schema
+      Schema: |-
+        {
+          "type": "record",
+          "name": "Items",
+          "namespace": "com.amazonaws.personalize.schema",
+          "fields": [
+            {"name": "ITEM_ID", "type": "string"},
+            {"name": "SUBJECTS", "type": ["null","string"], "categorical": true, "default": null},
+            {"name": "GRADES", "type": ["null","string"], "categorical": true, "default": null},
+            {"name": "CITY", "type": ["null","string"], "categorical": true, "default": null},
+        
+            {"name": "PRICE_AVG", "type": ["null","float"], "default": null},
+            {"name": "EXPERIENCE_YEARS", "type": ["null","int"], "default": null},
+        
+            { "name": "SUBSCRIPTION_TIER", "type": ["null", "string"], "categorical": true, "default": null },
+
+            { "name": "BOOST_WEIGHT", "type": ["null", "float"], "default": null },
+            { "name": "AVG_RATING", "type": ["null", "float"], "default": null },
+            { "name": "FEEDBACK_COUNT", "type": ["null", "int"], "default": null },
+        
+            {"name": "CREATION_TIMESTAMP", "type": "long"},
+            {"name": "DESCRIPTION", "type": ["null","string"], "textual": true, "default": null}
+          ],
+          "version": "1.0"
+        }
+
+  UsersSchema:
+    Type: AWS::Personalize::Schema
+    Properties:
+      Name: !Sub ${ProjectName}-${Environment}-users-schema
+      Schema: |-
+        {
+          "type": "record",
+          "name": "Users",
+          "namespace": "com.amazonaws.personalize.schema",
+          "fields": [
+            {"name": "USER_ID", "type": "string"},
+            {"name": "CURRENT_GRADE", "type": ["null","string"], "categorical": true},
+            {"name": "TARGET_SUBJECTS", "type": ["null","string"], "categorical": true},
+            {"name": "CITY", "type": ["null","string"], "categorical": true},
+            {"name": "TARGET_EXAM", "type": ["null","string"], "categorical": true},
+            {"name": "ACCOUNT_CREATED_AT", "type": ["null","long"]}
+          ],
+          "version": "1.0"
+        }
+
+  DatasetGroup:
+    Type: AWS::Personalize::DatasetGroup
+    Properties:
+      Name: !Sub ${ProjectName}-${Environment}-dataset-group
+
+  InteractionsDataset:
+    Type: AWS::Personalize::Dataset
+    Properties:
+      Name: !Sub ${ProjectName}-${Environment}-interactions
+      DatasetGroupArn: !Ref DatasetGroup
+      DatasetType: Interactions
+      SchemaArn: !Ref InteractionsSchema
+
+  ItemsDataset:
+    Type: AWS::Personalize::Dataset
+    Properties:
+      Name: !Sub ${ProjectName}-${Environment}-items
+      DatasetGroupArn: !Ref DatasetGroup
+      DatasetType: Items
+      SchemaArn: !Ref ItemsSchema
+
+  UsersDataset:
+    Type: AWS::Personalize::Dataset
+    Properties:
+      Name: !Sub ${ProjectName}-${Environment}-users
+      DatasetGroupArn: !Ref DatasetGroup
+      DatasetType: Users
+      SchemaArn: !Ref UsersSchema
+
+  # ---- Solutions ----
+  UserPersonalizationSolution:
+    Condition: CreateUPSolution
+    Type: AWS::Personalize::Solution
+    DependsOn:
+      - InteractionsDataset
+      - ItemsDataset
+      - UsersDataset
+    Properties:
+      Name: !Sub ${ProjectName}-${Environment}-up-solution
+      DatasetGroupArn: !Ref DatasetGroup
+      RecipeArn: !Ref UserPersonalizationRecipeArn
+
+  PersonalizedRankingSolution:
+    Condition: CreatePRSolution
+    Type: AWS::Personalize::Solution
+    DependsOn:
+      - InteractionsDataset
+      - ItemsDataset
+      - UsersDataset
+    Properties:
+      Name: !Sub ${ProjectName}-${Environment}-pr-solution
+      DatasetGroupArn: !Ref DatasetGroup
+      RecipeArn: !Ref PersonalizedRankingRecipeArn
+
+Outputs:
+  RawDataBucket:
+    Description: Raw interactions bucket
+    Value: !Ref RawDataBucket
+  PersonalizeRoleArn:
+    Description: IAM role Personalize uses to read S3 data
+    Value: !GetAtt PersonalizeServiceRole.Arn
+  DatasetGroupArn:
+    Description: Dataset group ARN for application config
+    Value: !Ref DatasetGroup
+  InteractionsDatasetArn:
+    Description: Interactions dataset ARN
+    Value: !Ref InteractionsDataset
+  ItemsDatasetArn:
+    Description: Items dataset ARN
+    Value: !Ref ItemsDataset
+  UsersDatasetArn:
+    Description: Users dataset ARN
+    Value: !Ref UsersDataset
+  UserPersonalizationSolutionArn:
+    Condition: CreateUPSolution
+    Description: UP-v2 Solution ARN
+    Value: !Ref UserPersonalizationSolution
+  PersonalizedRankingSolutionArn:
+    Condition: CreatePRSolution
+    Description: PR-v2 Solution ARN
+    Value: !Ref PersonalizedRankingSolution

@@ -1,0 +1,450 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    height: 100%;
+    font-family: 'Montserrat', system-ui, sans-serif;
+}
+
+body {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url('../images/bright-study-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #667eea;
+}
+
+.register-pf-page {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.register-pf-container {
+    max-width: 480px;
+    width: 100%;
+    animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+.register-pf-box {
+    background: rgba(255, 251, 235, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 1px solid rgba(234, 88, 12, 0.1);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    padding: 32px;
+}
+
+.register-pf-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.register-pf-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    text-decoration: none;
+}
+
+.register-pf-brand-icon {
+    width: 40px;
+    height: 40px;
+    color: #ea580c;
+    margin-right: 8px;
+}
+
+.register-pf-brand-text {
+    font-size: 2.25rem;
+    font-weight: 900;
+    color: #ea580c;
+    text-decoration: none;
+}
+
+.register-pf-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.register-pf-subtitle {
+    color: #6b7280;
+    font-size: 1rem;
+}
+
+.register-pf-form {
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #374151;
+    font-weight: 500;
+}
+.required {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row .form-group {
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 12px;
+    color: #6b7280;
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px 12px 44px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #fefce8;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(0px);
+}
+
+.form-control:hover {
+    background-color: #fef3c7;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.15);
+    border-color: #ea580c;
+}
+
+.form-control:focus {
+    outline: none;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(234, 88, 12, 0.25);
+    background-color: #fef7ed;
+    border-color: #ea580c;
+}
+
+.form-control.error {
+    border-color: #dc2626 !important;
+    background-color: #fef2f2 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+}
+
+.form-control.error:hover {
+    background-color: #fef2f2 !important;
+    border-color: #b91c1c !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2) !important;
+    transform: translateY(-2px);
+}
+
+.form-control.error:focus {
+    background-color: #fef2f2 !important;
+    border-color: #b91c1c !important;
+    box-shadow: 0 8px 25px rgba(220, 38, 38, 0.3) !important;
+    transform: translateY(-3px);
+}
+.input-wrapper.error .input-icon,
+.error .input-icon {
+    color: #dc2626 !important;
+}
+.error-message {
+    display: block;
+    color: #dc2626;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-top: 6px;
+    padding-left: 4px;
+    line-height: 1.4;
+    animation: slideInError 0.3s ease-out;
+}
+@keyframes slideInError {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-group.has-error label {
+    color: #dc2626;
+}
+
+.password-wrapper.error .password-toggle {
+    color: #dc2626;
+}
+
+.password-wrapper.error .password-toggle:hover {
+    color: #b91c1c;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #6b7280;
+    z-index: 2;
+    padding: 4px;
+}
+
+.password-toggle:hover {
+    color: #ea580c;
+}
+
+.password-wrapper .form-control {
+    padding-right: 50px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-top: 2px;
+    accent-color: #ea580c;
+}
+
+.checkbox-container {
+    font-size: 0.875rem;
+    color: #374151;
+    line-height: 1.4;
+}
+
+.checkbox-container a {
+    color: #ea580c;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.checkbox-container a:hover {
+    text-decoration: underline;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #ea580c 30%, #f97316 90%);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 16px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, #d97706 30%, #ea580c 90%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 24px 0;
+    color: #9ca3af;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e5e7eb;
+}
+
+.divider span {
+    padding: 0 16px;
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+.btn-google {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    background: white;
+    color: #374151;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.btn-google:hover {
+    border-color: #ea580c;
+    background-color: rgba(234, 88, 12, 0.04);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.google-icon {
+    margin-right: 8px;
+}
+
+.register-link {
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+.register-link a {
+    color: #ea580c;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 0.875rem;
+}
+
+.alert-error {
+    background-color: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.alert-success {
+    background-color: #f0f9ff;
+    color: #0284c7;
+    border: 1px solid #bae6fd;
+}
+
+.password-strength {
+    margin-top: 8px;
+    font-size: 0.75rem;
+}
+
+.strength-indicator {
+    height: 4px;
+    background-color: #e5e7eb;
+    border-radius: 2px;
+    margin-bottom: 4px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.strength-weak {
+    background-color: #dc2626;
+    width: 33%;
+}
+
+.strength-medium {
+    background-color: #f59e0b;
+    width: 66%;
+}
+
+.strength-strong {
+    background-color: #10b981;
+    width: 100%;
+}
+
+@media (max-width: 640px) {
+    .register-pf-box {
+        padding: 24px;
+        margin: 16px;
+    }
+
+    .register-pf-brand-text {
+        font-size: 1.875rem;
+    }
+
+    .register-pf-title {
+        font-size: 1.25rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    body {
+        background-attachment: scroll;
+    }
+    .error-message {
+        font-size: 0.8125rem;
+    }
+}

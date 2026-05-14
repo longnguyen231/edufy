@@ -1,0 +1,315 @@
+2025-10-23 00:46:38 [background-preinit] INFO  [NO_REQUEST_ID] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-10-23 00:46:38 [main] INFO  [NO_REQUEST_ID] com.vn.edufy.worker.EdufyWorker - Starting EdufyWorker v0.0.1-SNAPSHOT using Java 21.0.7 with PID 20860 (C:\Users\d\Documents\edufy_be\edufy\edufy_worker\target\edufy_worker-0.0.1-SNAPSHOT.jar started by d in C:\Users\d\Documents\edufy_be\edufy\edufy_worker)
+2025-10-23 00:46:38 [main] INFO  [NO_REQUEST_ID] com.vn.edufy.worker.EdufyWorker - No active profile set, falling back to 1 default profile: "default"
+2025-10-23 00:46:39 [main] INFO  [NO_REQUEST_ID] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-23 00:46:40 [main] INFO  [NO_REQUEST_ID] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 455 ms. Found 8 JPA repository interfaces.
+2025-10-23 00:46:41 [main] INFO  [NO_REQUEST_ID] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8088 (http)
+2025-10-23 00:46:41 [main] INFO  [NO_REQUEST_ID] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8088"]
+2025-10-23 00:46:41 [main] INFO  [NO_REQUEST_ID] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-10-23 00:46:41 [main] INFO  [NO_REQUEST_ID] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-10-23 00:46:41 [main] INFO  [NO_REQUEST_ID] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-10-23 00:46:41 [main] INFO  [NO_REQUEST_ID] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3680 ms
+2025-10-23 00:46:42 [main] INFO  [NO_REQUEST_ID] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-10-23 00:46:42 [main] INFO  [NO_REQUEST_ID] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@16f4a3c0
+2025-10-23 00:46:42 [main] INFO  [NO_REQUEST_ID] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-10-23 00:46:43 [main] INFO  [NO_REQUEST_ID] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-23 00:46:43 [main] INFO  [NO_REQUEST_ID] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.26.Final
+2025-10-23 00:46:43 [main] INFO  [NO_REQUEST_ID] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-10-23 00:46:44 [main] INFO  [NO_REQUEST_ID] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-23 00:46:44 [main] INFO  [NO_REQUEST_ID] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0.43
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-10-23 00:46:46 [main] INFO  [NO_REQUEST_ID] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-23 00:46:46 [main] INFO  [NO_REQUEST_ID] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-23 00:46:46 [main] INFO  [NO_REQUEST_ID] o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-10-23 00:46:50 [main] WARN  [NO_REQUEST_ID] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-23 00:46:51 [main] INFO  [NO_REQUEST_ID] o.s.m.s.b.SimpleBrokerMessageHandler - Starting...
+2025-10-23 00:46:51 [main] INFO  [NO_REQUEST_ID] o.s.m.s.b.SimpleBrokerMessageHandler - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@5f078f1f]]
+2025-10-23 00:46:51 [main] INFO  [NO_REQUEST_ID] o.s.m.s.b.SimpleBrokerMessageHandler - Started.
+2025-10-23 00:46:51 [main] INFO  [NO_REQUEST_ID] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8088"]
+2025-10-23 00:46:51 [main] INFO  [NO_REQUEST_ID] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8088 (http) with context path '/'
+2025-10-23 00:46:51 [main] INFO  [NO_REQUEST_ID] o.a.k.c.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-mail-worker-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = mail-worker-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2025-10-23 00:46:51 [main] INFO  [NO_REQUEST_ID] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2025-10-23 00:46:52 [main] INFO  [NO_REQUEST_ID] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+2025-10-23 00:46:52 [main] INFO  [NO_REQUEST_ID] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+2025-10-23 00:46:52 [main] INFO  [NO_REQUEST_ID] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1761155212163
+2025-10-23 00:46:52 [main] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ClassicKafkaConsumer - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Subscribed to topic(s): send-otp-mail
+2025-10-23 00:46:52 [main] INFO  [NO_REQUEST_ID] o.a.k.c.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-message-service-2
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = message-service
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2025-10-23 00:46:52 [main] INFO  [NO_REQUEST_ID] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2025-10-23 00:46:52 [main] INFO  [NO_REQUEST_ID] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+2025-10-23 00:46:52 [main] INFO  [NO_REQUEST_ID] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+2025-10-23 00:46:52 [main] INFO  [NO_REQUEST_ID] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1761155212214
+2025-10-23 00:46:52 [main] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ClassicKafkaConsumer - [Consumer clientId=consumer-message-service-2, groupId=message-service] Subscribed to topic(s): messages
+2025-10-23 00:46:52 [main] INFO  [NO_REQUEST_ID] com.vn.edufy.worker.EdufyWorker - Started EdufyWorker in 14.979 seconds (process running for 15.811)
+2025-10-23 00:46:53 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] WARN  [NO_REQUEST_ID] o.apache.kafka.clients.NetworkClient - [Consumer clientId=consumer-message-service-2, groupId=message-service] The metadata response from the cluster reported a recoverable issue with correlation id 3 : {messages=LEADER_NOT_AVAILABLE}
+2025-10-23 00:46:53 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] WARN  [NO_REQUEST_ID] o.apache.kafka.clients.NetworkClient - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] The metadata response from the cluster reported a recoverable issue with correlation id 3 : {send-otp-mail=LEADER_NOT_AVAILABLE}
+2025-10-23 00:46:53 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Cluster ID: 8nDkxfuWR8aEyRMG0wWn8w
+2025-10-23 00:46:53 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-message-service-2, groupId=message-service] Cluster ID: 8nDkxfuWR8aEyRMG0wWn8w
+2025-10-23 00:46:53 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] WARN  [NO_REQUEST_ID] o.apache.kafka.clients.NetworkClient - [Consumer clientId=consumer-message-service-2, groupId=message-service] The metadata response from the cluster reported a recoverable issue with correlation id 7 : {messages=LEADER_NOT_AVAILABLE}
+2025-10-23 00:46:53 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] WARN  [NO_REQUEST_ID] o.apache.kafka.clients.NetworkClient - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] The metadata response from the cluster reported a recoverable issue with correlation id 7 : {send-otp-mail=LEADER_NOT_AVAILABLE}
+2025-10-23 00:46:53 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] WARN  [NO_REQUEST_ID] o.apache.kafka.clients.NetworkClient - [Consumer clientId=consumer-message-service-2, groupId=message-service] The metadata response from the cluster reported a recoverable issue with correlation id 9 : {messages=LEADER_NOT_AVAILABLE}
+2025-10-23 00:46:54 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] Discovered group coordinator localhost:9092 (id: 2147482646 rack: null)
+2025-10-23 00:46:54 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] (Re-)joining group
+2025-10-23 00:46:54 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Discovered group coordinator localhost:9092 (id: 2147482646 rack: null)
+2025-10-23 00:46:54 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] (Re-)joining group
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Request joining group due to: need to re-join with the given member-id: consumer-mail-worker-group-1-b2b97190-59d1-4f71-87bb-603b760dc27a
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] Request joining group due to: need to re-join with the given member-id: consumer-message-service-2-eed4f2f2-372e-4782-8a4a-3610945c9369
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] (Re-)joining group
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] (Re-)joining group
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] Successfully joined group with generation Generation{generationId=1, memberId='consumer-message-service-2-eed4f2f2-372e-4782-8a4a-3610945c9369', protocol='range'}
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Successfully joined group with generation Generation{generationId=1, memberId='consumer-mail-worker-group-1-b2b97190-59d1-4f71-87bb-603b760dc27a', protocol='range'}
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] Finished assignment for group at generation 1: {consumer-message-service-2-eed4f2f2-372e-4782-8a4a-3610945c9369=Assignment(partitions=[messages-0])}
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Finished assignment for group at generation 1: {consumer-mail-worker-group-1-b2b97190-59d1-4f71-87bb-603b760dc27a=Assignment(partitions=[send-otp-mail-0])}
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] Successfully synced group in generation Generation{generationId=1, memberId='consumer-message-service-2-eed4f2f2-372e-4782-8a4a-3610945c9369', protocol='range'}
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Successfully synced group in generation Generation{generationId=1, memberId='consumer-mail-worker-group-1-b2b97190-59d1-4f71-87bb-603b760dc27a', protocol='range'}
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] Notifying assignor about the new Assignment(partitions=[messages-0])
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Notifying assignor about the new Assignment(partitions=[send-otp-mail-0])
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Adding newly assigned partitions: send-otp-mail-0
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-message-service-2, groupId=message-service] Adding newly assigned partitions: messages-0
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Found no committed offset for partition send-otp-mail-0
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] Found no committed offset for partition messages-0
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] Found no committed offset for partition messages-0
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Found no committed offset for partition send-otp-mail-0
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.SubscriptionState - [Consumer clientId=consumer-message-service-2, groupId=message-service] Resetting offset for partition messages-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1001 rack: null)], epoch=0}}.
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.SubscriptionState - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Resetting offset for partition send-otp-mail-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1001 rack: null)], epoch=0}}.
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.s.k.l.KafkaMessageListenerContainer - mail-worker-group: partitions assigned: [send-otp-mail-0]
+2025-10-23 00:46:55 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.s.k.l.KafkaMessageListenerContainer - message-service: partitions assigned: [messages-0]
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-message-service-2, groupId=message-service] Revoke previously assigned partitions messages-0
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Revoke previously assigned partitions send-otp-mail-0
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.s.k.l.KafkaMessageListenerContainer - mail-worker-group: partitions revoked: [send-otp-mail-0]
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.s.k.l.KafkaMessageListenerContainer - message-service: partitions revoked: [messages-0]
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] Member consumer-message-service-2-eed4f2f2-372e-4782-8a4a-3610945c9369 sending LeaveGroup request to coordinator localhost:9092 (id: 2147482646 rack: null) due to the consumer unsubscribed from all topics
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Member consumer-mail-worker-group-1-b2b97190-59d1-4f71-87bb-603b760dc27a sending LeaveGroup request to coordinator localhost:9092 (id: 2147482646 rack: null) due to the consumer unsubscribed from all topics
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] Resetting generation and member id due to: consumer pro-actively leaving the group
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] Request joining group due to: consumer pro-actively leaving the group
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Request joining group due to: consumer pro-actively leaving the group
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ClassicKafkaConsumer - [Consumer clientId=consumer-message-service-2, groupId=message-service] Unsubscribed all topics or patterns and assigned partitions
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ClassicKafkaConsumer - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Unsubscribed all topics or patterns and assigned partitions
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] Resetting generation and member id due to: consumer pro-actively leaving the group
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-mail-worker-group-1, groupId=mail-worker-group] Request joining group due to: consumer pro-actively leaving the group
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-message-service-2, groupId=message-service] Request joining group due to: consumer pro-actively leaving the group
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.a.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-message-service-2 unregistered
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] INFO  [NO_REQUEST_ID] o.s.k.l.KafkaMessageListenerContainer - message-service: Consumer stopped
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.a.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-mail-worker-group-1 unregistered
+2025-10-23 00:46:59 [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] INFO  [NO_REQUEST_ID] o.s.k.l.KafkaMessageListenerContainer - mail-worker-group: Consumer stopped
+2025-10-23 00:46:59 [SpringApplicationShutdownHook] INFO  [NO_REQUEST_ID] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-10-23 00:46:59 [tomcat-shutdown] INFO  [NO_REQUEST_ID] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-10-23 00:46:59 [SpringApplicationShutdownHook] INFO  [NO_REQUEST_ID] o.s.m.s.b.SimpleBrokerMessageHandler - Stopping...
+2025-10-23 00:46:59 [SpringApplicationShutdownHook] INFO  [NO_REQUEST_ID] o.s.m.s.b.SimpleBrokerMessageHandler - BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@5f078f1f]]
+2025-10-23 00:46:59 [SpringApplicationShutdownHook] INFO  [NO_REQUEST_ID] o.s.m.s.b.SimpleBrokerMessageHandler - Stopped.
+2025-10-23 00:47:00 [SpringApplicationShutdownHook] INFO  [NO_REQUEST_ID] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-23 00:47:00 [SpringApplicationShutdownHook] INFO  [NO_REQUEST_ID] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-10-23 00:47:00 [SpringApplicationShutdownHook] INFO  [NO_REQUEST_ID] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

@@ -1,0 +1,44 @@
+{
+  "properties": [
+    {
+      "name": "qrcode.url",
+      "type": "java.lang.String",
+      "description": "Description for qrcode.url."
+    },
+    {
+      "name": "qrcode.acq-id",
+      "type": "java.lang.String",
+      "description": "Description for qrcode.acq-id."
+    },
+    {
+      "name": "qrcode.subscription-account-no",
+      "type": "java.lang.String",
+      "description": "Subscription QR account number."
+    },
+    {
+      "name": "qrcode.subscription-account-name",
+      "type": "java.lang.String",
+      "description": "Subscription QR account holder name."
+    },
+    {
+      "name": "qrcode.format",
+      "type": "java.lang.String",
+      "description": "Description for qrcode.format."
+    },
+    {
+      "name": "qrcode.template",
+      "type": "java.lang.String",
+      "description": "Description for qrcode.template."
+    },
+    {
+      "name": "qrcode.session-account-no",
+      "type": "java.lang.String",
+      "description": "Description for qrcode.session-account-no."
+    },
+    {
+      "name": "qrcode.session-account-name",
+      "type": "java.lang.String",
+      "description": "Description for qrcode.session-account-name."
+    }
+  ]
+}

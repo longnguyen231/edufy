@@ -1,0 +1,336 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="vi">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8"/>-->
+<!--    <style>-->
+<!--        body {-->
+<!--            font-family: "Arial", "Helvetica", sans-serif;-->
+<!--            font-size: 12pt;-->
+<!--            color: #111;-->
+<!--            line-height: 1.5;-->
+<!--        }-->
+
+<!--        h1, h2, h3 {-->
+<!--            text-align: center;-->
+<!--            text-transform: uppercase;-->
+<!--        }-->
+
+<!--        p {-->
+<!--            margin: 4px 0;-->
+<!--        }-->
+
+<!--        ul {-->
+<!--            margin: 4px 0 8px 20px;-->
+<!--        }-->
+
+<!--        .center {-->
+<!--            text-align: center;-->
+<!--        }-->
+
+<!--        .section-title {-->
+<!--            font-weight: bold;-->
+<!--            text-transform: uppercase;-->
+<!--            margin-top: 12px;-->
+<!--        }-->
+
+<!--        .signature-table {-->
+<!--            width: 100%;-->
+<!--            margin-top: 80px;-->
+<!--            page-break-before: always;-->
+<!--        }-->
+
+<!--        .signature-table td {-->
+<!--            width: 50%;-->
+<!--            text-align: center;-->
+<!--            vertical-align: top;-->
+<!--        }-->
+
+<!--        .signature-label {-->
+<!--            font-weight: bold;-->
+<!--            text-transform: uppercase;-->
+<!--            margin-bottom: 4px;-->
+<!--        }-->
+
+<!--        .signature-slot {-->
+<!--            min-height: 90px;-->
+<!--            margin: 8px auto 0;-->
+<!--            display: flex;-->
+<!--            flex-direction: column;-->
+<!--            align-items: center;-->
+<!--            justify-content: center;-->
+<!--            border: 1px dashed #cbd5f5;-->
+<!--            border-radius: 6px;-->
+<!--            padding: 8px;-->
+<!--            width: 80%;-->
+<!--        }-->
+
+<!--        .signature-slot img {-->
+<!--            max-height: 100px;-->
+<!--            max-width: 180px;-->
+<!--            object-fit: contain;-->
+<!--        }-->
+
+<!--        .signature-slot .signature-placeholder {-->
+<!--            font-size: 10pt;-->
+<!--            color: #94a3b8;-->
+<!--        }-->
+<!--    </style>-->
+<!--    <title>Hợp đồng dịch vụ gia sư theo gói</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--<h2>HỢP ĐỒNG DỊCH VỤ GIA SƯ THEO GÓI</h2>-->
+<!--<p class="center">Số: {{contract.number}}</p>-->
+<!--<p>Hôm nay, ngày {{contract.date}} tại {{contract.location}} chúng tôi gồm có:</p>-->
+
+<!--<p class="section-title">Bên A: (Bên thuê dịch vụ)</p>-->
+<!--<p>Họ và tên: {{partyA.name}}</p>-->
+<!--<p>Đại diện: {{partyA.representative}}</p>-->
+<!--<p>Địa chỉ: {{partyA.address}}</p>-->
+<!--<p>Điện thoại: {{partyA.phone}}</p>-->
+
+<!--<p class="section-title">Bên B: (Bên thực hiện dịch vụ)</p>-->
+<!--<p>Họ và tên: {{partyB.fullName}}</p>-->
+<!--<p>Sinh năm: {{partyB.birthYear}}</p>-->
+<!--<p>Địa chỉ liên lạc: {{partyB.address}}</p>-->
+<!--<p>Điện thoại: {{partyB.phone}}</p>-->
+
+<!--<p class="section-title">Điều 1: Phạm vi dịch vụ và gói đăng ký</p>-->
+<!--<ul>-->
+<!--    <li>Bên A đăng ký gói gia sư theo danh mục dịch vụ của Edufy, áp dụng cho môn/lớp nêu trong hồ sơ gói.</li>-->
+<!--    <li>Người học, hình thức/địa điểm và lịch học được xác nhận tại thời điểm kích hoạt gói và là căn cứ triển khai.</li>-->
+<!--    <li>Thời hạn gói theo thỏa thuận kích hoạt; khối lượng giảng dạy tuân theo lịch đã đăng ký.</li>-->
+<!--</ul>-->
+
+<!--<p class="section-title">Điều 2: Phí gói và phương thức thanh toán</p>-->
+<!--<ul>-->
+<!--    <li>Phí gói/chu kỳ theo bảng giá hiện hành, được thông báo khi đăng ký.</li>-->
+<!--    <li>Thanh toán trước khi kích hoạt gói; phát sinh bổ sung (nếu có) được quyết toán vào cuối chu kỳ.</li>-->
+<!--    <li>Đồng tiền thanh toán: Đồng Việt Nam; phương thức thanh toán theo lựa chọn đã đăng ký.</li>-->
+<!--</ul>-->
+
+<!--<p class="section-title">Điều 3: Quy định lịch học và tạm dừng gói</p>-->
+<!--<ul>-->
+<!--    <li>Bên A chủ động đề xuất/điều chỉnh lịch trong phạm vi gói; thay đổi cần thông báo trước 24 giờ để sắp xếp.</li>-->
+<!--    <li>Buổi nghỉ không báo trước được tính vào khối lượng gói; trường hợp bất khả kháng hai bên cùng xác nhận.</li>-->
+<!--    <li>Tạm dừng gói tối đa 07 ngày/lần khi có lý do chính đáng và được bên B xác nhận.</li>-->
+<!--</ul>-->
+
+<!--<p class="section-title">Điều 4: Nghĩa vụ của bên A</p>-->
+<!--<ul>-->
+<!--    <li>Cung cấp thông tin lịch, tài khoản/điểm liên hệ liên quan đến gói và phối hợp xác nhận buổi học.</li>-->
+<!--    <li>Đảm bảo địa điểm/thiết bị và điều kiện học tập phù hợp với lịch đã đăng ký.</li>-->
+<!--    <li>Thanh toán đầy đủ, đúng hạn theo Điều 2 và hỗ trợ đối soát buổi.</li>-->
+<!--</ul>-->
+
+<!--<p class="section-title">Điều 5: Nghĩa vụ của bên B</p>-->
+<!--<ul>-->
+<!--    <li>Bố trí gia sư đáp ứng chuyên môn gói đã đăng ký, dạy đúng lịch và báo trước khi có thay đổi.</li>-->
+<!--    <li>Chuẩn bị giáo án phù hợp mục tiêu gói; cập nhật tiến độ và kết quả học tập cho bên A.</li>-->
+<!--    <li>Giữ bí mật thông tin của bên A và không chuyển giao nghĩa vụ nếu chưa được chấp thuận.</li>-->
+<!--</ul>-->
+
+<!--<p class="section-title">Điều 6: Gia hạn và chấm dứt gói</p>-->
+<!--<ul>-->
+<!--    <li>Gói kết thúc khi hết thời hạn nếu không có thỏa thuận gia hạn.</li>-->
+<!--    <li>Hai bên có thể gia hạn/điều chỉnh gói bằng phụ lục; phí và lịch áp dụng theo thỏa thuận mới.</li>-->
+<!--    <li>Trường hợp vi phạm nghĩa vụ thanh toán hoặc cung cấp dịch vụ, bên còn lại có quyền tạm ngưng hoặc chấm dứt sau khi thông báo.</li>-->
+<!--</ul>-->
+
+<!--<p class="section-title">Điều 7: Hiệu lực hợp đồng</p>-->
+<!--<p>Hợp đồng có hiệu lực kể từ ngày ký và được lập thành hai bản, mỗi bên giữ một bản có giá trị pháp lý như nhau.</p>-->
+
+<!--<table class="signature-table">-->
+<!--    <tr>-->
+<!--        <td>-->
+<!--            <div class="signature-label">ĐẠI DIỆN BÊN A</div>-->
+<!--            <div id="signature-party-a" class="signature-slot" data-signature-role="PARTY_A_REPRESENTATIVE">-->
+<!--                {{signature.PARTY_A_REPRESENTATIVE}}-->
+<!--            </div>-->
+<!--            <div>(Ký, ghi rõ họ tên)</div>-->
+<!--        </td>-->
+<!--        <td>-->
+<!--            <div class="signature-label">ĐẠI DIỆN BÊN B</div>-->
+<!--            <div id="signature-party-b" class="signature-slot" data-signature-role="PARTY_B_TUTOR">-->
+<!--                {{signature.PARTY_B_TUTOR}}-->
+<!--            </div>-->
+<!--            <div>(Ký, ghi rõ họ tên)</div>-->
+<!--            <div>{{partyB.fullName}}</div>-->
+<!--        </td>-->
+<!--    </tr>-->
+<!--</table>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Hợp đồng dịch vụ gia sư theo gói</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12pt;
+            color: #111;
+            line-height: 1.5;
+        }
+
+        h1, h2 {
+            text-align: center;
+            text-transform: uppercase;
+            margin: 8px 0;
+        }
+
+        p {
+            margin: 4px 0;
+        }
+
+        ul {
+            margin: 4px 0 8px 20px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .section-title {
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .signature-table {
+            margin-top: 60px;
+            page-break-before: always;
+        }
+
+        .signature-table td {
+            width: 50%;
+            vertical-align: top;
+            text-align: center;
+        }
+
+        .signature-label {
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .signature-slot {
+            min-height: 90px;
+            margin: 8px auto;
+            border: 1px dashed #cbd5f5;
+            border-radius: 6px;
+            padding: 8px;
+            width: 80%;
+            text-align: center;
+        }
+
+        .signature-slot img {
+            display: block;
+            margin: 0 auto;
+            max-height: 100px;
+            max-width: 180px;
+        }
+
+        .signature-placeholder {
+            font-size: 10pt;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+<h2>HỢP ĐỒNG DỊCH VỤ GIA SƯ THEO GÓI</h2>
+<p class="center">Số: {{contract.number}}</p>
+
+<p>
+    Hôm nay, ngày {{contract.date}}, tại {{contract.location}}, chúng tôi gồm có:
+</p>
+
+<p class="section-title">BÊN A (BÊN THUÊ DỊCH VỤ)</p>
+<p>Họ và tên: {{partyA.name}}</p>
+<p>Đại diện: {{partyA.representative}}</p>
+<p>Địa chỉ: {{partyA.address}}</p>
+<p>Điện thoại: {{partyA.phone}}</p>
+
+<p class="section-title">BÊN B (BÊN THỰC HIỆN DỊCH VỤ)</p>
+<p>Họ và tên: {{partyB.fullName}}</p>
+<p>Năm sinh: {{partyB.birthYear}}</p>
+<p>Địa chỉ liên lạc: {{partyB.address}}</p>
+<p>Điện thoại: {{partyB.phone}}</p>
+
+<p class="section-title">ĐIỀU 1. PHẠM VI DỊCH VỤ VÀ GÓI ĐĂNG KÝ</p>
+<ul>
+    <li>Bên A đăng ký gói gia sư theo danh mục dịch vụ của hệ thống Edufy.</li>
+    <li>Nội dung môn học, đối tượng học và hình thức học được xác nhận tại thời điểm kích hoạt gói.</li>
+    <li>Thời hạn và khối lượng giảng dạy được thực hiện theo lịch học đã đăng ký.</li>
+</ul>
+
+<p class="section-title">ĐIỀU 2. PHÍ GÓI VÀ THANH TOÁN</p>
+<ul>
+    <li>Phí gói được xác định theo bảng giá tại thời điểm đăng ký.</li>
+    <li>Bên A hoàn tất thanh toán trước khi kích hoạt gói dịch vụ.</li>
+    <li>Đồng tiền thanh toán: Đồng Việt Nam; phương thức theo lựa chọn đã đăng ký.</li>
+</ul>
+
+<p class="section-title">ĐIỀU 3. LỊCH HỌC VÀ TẠM DỪNG GÓI</p>
+<ul>
+    <li>Lịch học được thống nhất trước và là căn cứ triển khai dịch vụ.</li>
+    <li>Trường hợp thay đổi lịch cần thông báo trước tối thiểu 24 giờ.</li>
+    <li>Việc tạm dừng gói được xem xét theo chính sách dịch vụ tại thời điểm phát sinh.</li>
+</ul>
+
+<p class="section-title">ĐIỀU 4. NGHĨA VỤ CỦA BÊN A</p>
+<ul>
+    <li>Cung cấp đầy đủ thông tin cần thiết để triển khai gói dịch vụ.</li>
+    <li>Đảm bảo điều kiện học tập phù hợp với lịch học đã đăng ký.</li>
+    <li>Thực hiện thanh toán đúng hạn và phối hợp đối soát buổi học.</li>
+</ul>
+
+<p class="section-title">ĐIỀU 5. NGHĨA VỤ CỦA BÊN B</p>
+<ul>
+    <li>Cung cấp dịch vụ đúng phạm vi gói đã đăng ký.</li>
+    <li>Đảm bảo chất lượng giảng dạy và tiến độ học tập.</li>
+    <li>Bảo mật thông tin của Bên A và học viên.</li>
+</ul>
+
+<p class="section-title">ĐIỀU 6. GIA HẠN VÀ CHẤM DỨT</p>
+<ul>
+    <li>Gói dịch vụ kết thúc khi hết thời hạn nếu không có thỏa thuận gia hạn.</li>
+    <li>Hai bên có thể gia hạn hoặc điều chỉnh bằng thỏa thuận bổ sung.</li>
+    <li>Trường hợp vi phạm nghĩa vụ, bên còn lại có quyền chấm dứt sau khi thông báo.</li>
+</ul>
+
+<p class="section-title">ĐIỀU 7. HIỆU LỰC HỢP ĐỒNG</p>
+<p>
+    Hợp đồng có hiệu lực kể từ ngày ký và được lập thành hai bản,
+    mỗi bên giữ một bản có giá trị pháp lý như nhau.
+</p>
+
+<table class="signature-table">
+    <tr>
+        <td>
+            <div class="signature-label">ĐẠI DIỆN BÊN A</div>
+            <div class="signature-slot" data-signature-role="PARTY_A_REPRESENTATIVE">
+                {{signature.PARTY_A_REPRESENTATIVE}}
+            </div>
+            <div>(Ký, ghi rõ họ tên)</div>
+        </td>
+        <td>
+            <div class="signature-label">ĐẠI DIỆN BÊN B</div>
+            <div class="signature-slot" data-signature-role="PARTY_B_TUTOR">
+                {{signature.PARTY_B_TUTOR}}
+            </div>
+            <div>(Ký, ghi rõ họ tên)</div>
+            <div>{{partyB.fullName}}</div>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

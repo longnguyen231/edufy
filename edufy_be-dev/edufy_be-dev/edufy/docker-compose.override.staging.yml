@@ -1,0 +1,158 @@
+services:
+  edufy_app:
+    image: ${IMAGE_APP}:staging
+    container_name: edufy_app_staging
+    env_file: .env.staging
+    environment:
+      SERVER_PORT: 8085
+      SERVER_ADDRESS: 0.0.0.0
+      SPRING_DATASOURCE_URL: ${EDUFY_DB_URL}
+      SPRING_DATASOURCE_USERNAME: ${EDUFY_DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${EDUFY_DB_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      OAUTH2_CLIENT_ID: edufy
+      OAUTH2_CLIENT_SECRET: ${OAUTH2_CLIENT_SECRET}
+
+      OAUTH2_ISSUER_URI: https://sso.edufy.edu.vn/realms/edufy
+      OAUTH2_JWK_SET_URI: https://sso.edufy.edu.vn/realms/edufy/protocol/openid-connect/certs
+      OAUTH2_TOKEN_URL: https://sso.edufy.edu.vn/realms/edufy/protocol/openid-connect/token
+      OAUTH2_AUTHORIZE_URL: https://sso.edufy.edu.vn/realms/edufy/protocol/openid-connect/auth
+      OAUTH2_REVOKE_URL: https://sso.edufy.edu.vn/realms/edufy/protocol/openid-connect/revoke
+
+      OAUTH2_REDIRECT_URI: https://edufy.edu.vn/callback
+
+      KEYCLOAK_AUTH_SERVER_URL: http://keycloak:8080
+      KEYCLOAK_REALM: edufy
+      KEYCLOAK_ADMIN_CLIENT_ID: admin-cli
+      KEYCLOAK_CLIENT_ID: edufy
+      KEYCLOAK_USERNAME: admin
+      KEYCLOAK_PASSWORD: password
+      KEYCLOAK_ADMIN_REALM: master
+      AWS_S3_BUCKET: ${AWS_S3_BUCKET}
+      AWS_S3_REGION: ${AWS_S3_REGION}
+      AWS_S3_PRESIGN_EXPIRATION: PT15M
+      AWS_S3_ACCESS_KEY_ID: ${AWS_S3_ACCESS_KEY_ID}
+      AWS_S3_SECRET_ACCESS_KEY: ${AWS_S3_SECRET_ACCESS_KEY}
+      AWS_PERSONALIZE_REGION: ${AWS_PERSONALIZE_REGION}
+      AWS_PERSONALIZE_SESSION_TOKEN: ${AWS_PERSONALIZE_SESSION_TOKEN}
+      AWS_PERSONALIZE_ROLE_ARN: ${AWS_PERSONALIZE_ROLE_ARN}
+      AWS_PERSONALIZE_DATASET_GROUP_ARN: ${AWS_PERSONALIZE_DATASET_GROUP_ARN}
+      AWS_PERSONALIZE_INTERACTION_DATASET_ARN: ${AWS_PERSONALIZE_INTERACTION_DATASET_ARN}
+      AWS_PERSONALIZE_TEMPLATE_BUCKET: ${AWS_PERSONALIZE_TEMPLATE_BUCKET}
+      AWS_PERSONALIZE_TRACKING_ID: ${AWS_PERSONALIZE_TRACKING_ID}
+      AWS_PERSONALIZE_EVENT_TRACKER_ARN: ${AWS_PERSONALIZE_EVENT_TRACKER_ARN}
+      AWS_PERSONALIZE_UP_CAMPAIGN_ARN_A: ${AWS_PERSONALIZE_UP_CAMPAIGN_ARN_A}
+      AWS_PERSONALIZE_UP_CAMPAIGN_ARN_B: ${AWS_PERSONALIZE_UP_CAMPAIGN_ARN_B}
+      AWS_PERSONALIZE_PR_CAMPAIGN_ARN_A: ${AWS_PERSONALIZE_PR_CAMPAIGN_ARN_A}
+      AWS_PERSONALIZE_PR_CAMPAIGN_ARN_B: ${AWS_PERSONALIZE_PR_CAMPAIGN_ARN_B}
+      AWS_PERSONALIZE_UP_SOLUTION_ARN_A: ${AWS_PERSONALIZE_UP_SOLUTION_ARN_A}
+      AWS_PERSONALIZE_UP_SOLUTION_ARN_B: ${AWS_PERSONALIZE_UP_SOLUTION_ARN_B}
+      AWS_PERSONALIZE_PR_SOLUTION_ARN_A: ${AWS_PERSONALIZE_PR_SOLUTION_ARN_A}
+      AWS_PERSONALIZE_PR_SOLUTION_ARN_B: ${AWS_PERSONALIZE_PR_SOLUTION_ARN_B}
+      AWS_PERSONALIZE_ITEM_DATASET_ARN: ${AWS_PERSONALIZE_ITEM_DATASET_ARN}
+      AWS_PERSONALIZE_USER_DATASET_ARN: ${AWS_PERSONALIZE_USER_DATASET_ARN}
+      AWS_PERSONALIZE_FILTER_ARN: ${AWS_PERSONALIZE_FILTER_ARN}
+      QRCODE_GEN_URL: https://api.vietqr.io/v2/generate
+      ACCOUNT_NO: ${ACCOUNT_NO}
+      ACCOUNT_NAME: ${ACCOUNT_NAME}
+      ACQID: 970416
+      QRCODE_FORMAT: text
+      QRCODE_TEMPLATE: compact2
+      EDUFY_CONTRACT_URL: https://edufy.edu.vn
+      EDUFY_API_URL: https://api.edufy.edu.vn
+      REDIS_HOST: redis
+
+      TZ: Asia/Ho_Chi_Minh
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Ho_Chi_Minh
+    ports:
+      - "8085:8085"
+    restart: always
+    networks:
+      - keycloak-network
+
+  edufy_worker:
+    image: ${IMAGE_WORKER}:staging
+    container_name: edufy_worker_staging
+    env_file: .env.staging
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SPRING_DATASOURCE_URL: ${EDUFY_DB_URL}
+      SPRING_DATASOURCE_USERNAME: ${EDUFY_DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${EDUFY_DB_PASSWORD}
+      OAUTH2_ISSUER_URI: https://sso.edufy.edu.vn/realms/edufy
+      OAUTH2_JWK_SET_URI: https://sso.edufy.edu.vn/realms/edufy/protocol/openid-connect/certs
+
+      KEYCLOAK_AUTH_SERVER_URL: http://keycloak:8080
+      KEYCLOAK_REALM: edufy
+      KEYCLOAK_ADMIN_REALM: master
+      KEYCLOAK_ADMIN_CLIENT_ID: admin-cli
+      KEYCLOAK_CLIENT_ID: edufy
+      KEYCLOAK_USERNAME: admin
+      KEYCLOAK_PASSWORD: password
+
+      REDIS_HOST: redis
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      TZ: Asia/Ho_Chi_Minh
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Ho_Chi_Minh
+      AWS_S3_BUCKET: ${AWS_S3_BUCKET}
+      AWS_S3_REGION: ${AWS_S3_REGION}
+      AWS_S3_PRESIGN_EXPIRATION: PT15M
+      AWS_S3_ACCESS_KEY_ID: ${AWS_S3_ACCESS_KEY_ID}
+      AWS_S3_SECRET_ACCESS_KEY: ${AWS_S3_SECRET_ACCESS_KEY}
+      AWS_PERSONALIZE_REGION: ${AWS_PERSONALIZE_REGION}
+      AWS_PERSONALIZE_SESSION_TOKEN: ${AWS_PERSONALIZE_SESSION_TOKEN}
+      AWS_PERSONALIZE_ROLE_ARN: ${AWS_PERSONALIZE_ROLE_ARN}
+      AWS_PERSONALIZE_DATASET_GROUP_ARN: ${AWS_PERSONALIZE_DATASET_GROUP_ARN}
+      AWS_PERSONALIZE_INTERACTION_DATASET_ARN: ${AWS_PERSONALIZE_INTERACTION_DATASET_ARN}
+      AWS_PERSONALIZE_TEMPLATE_BUCKET: ${AWS_PERSONALIZE_TEMPLATE_BUCKET}
+      AWS_PERSONALIZE_TRACKING_ID: ${AWS_PERSONALIZE_TRACKING_ID}
+      AWS_PERSONALIZE_EVENT_TRACKER_ARN: ${AWS_PERSONALIZE_EVENT_TRACKER_ARN}
+      AWS_PERSONALIZE_UP_CAMPAIGN_ARN_A: ${AWS_PERSONALIZE_UP_CAMPAIGN_ARN_A}
+      AWS_PERSONALIZE_UP_CAMPAIGN_ARN_B: ${AWS_PERSONALIZE_UP_CAMPAIGN_ARN_B}
+      AWS_PERSONALIZE_PR_CAMPAIGN_ARN_A: ${AWS_PERSONALIZE_PR_CAMPAIGN_ARN_A}
+      AWS_PERSONALIZE_PR_CAMPAIGN_ARN_B: ${AWS_PERSONALIZE_PR_CAMPAIGN_ARN_B}
+      AWS_PERSONALIZE_UP_SOLUTION_ARN_A: ${AWS_PERSONALIZE_UP_SOLUTION_ARN_A}
+      AWS_PERSONALIZE_UP_SOLUTION_ARN_B: ${AWS_PERSONALIZE_UP_SOLUTION_ARN_B}
+      AWS_PERSONALIZE_PR_SOLUTION_ARN_A: ${AWS_PERSONALIZE_PR_SOLUTION_ARN_A}
+      AWS_PERSONALIZE_PR_SOLUTION_ARN_B: ${AWS_PERSONALIZE_PR_SOLUTION_ARN_B}
+      AWS_PERSONALIZE_ITEM_DATASET_ARN: ${AWS_PERSONALIZE_ITEM_DATASET_ARN}
+      AWS_PERSONALIZE_USER_DATASET_ARN: ${AWS_PERSONALIZE_USER_DATASET_ARN}
+      AWS_PERSONALIZE_FILTER_ARN: ${AWS_PERSONALIZE_FILTER_ARN}
+      EDUFY_CONTRACT_URL: https://edufy.edu.vn
+      EDUFY_API_URL: https://api.edufy.edu.vn
+    restart: always
+    networks:
+      - keycloak-network
+
+  edufy_migration:
+    image: ${IMAGE_MIGRATION}:staging
+    container_name: edufy_migration_staging
+    env_file: .env.staging
+    restart: "no"
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SPRING_DATASOURCE_URL: ${EDUFY_DB_URL}
+      SPRING_DATASOURCE_USERNAME: ${EDUFY_DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${EDUFY_DB_PASSWORD}
+      TZ: Asia/Ho_Chi_Minh
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Ho_Chi_Minh
+    networks:
+      - keycloak-network
+
+
+  keycloak:
+    environment:
+      KC_HOSTNAME: sso.edufy.edu.vn
+      KEYCLOAK_FRONTEND_URL: https://sso.edufy.edu.vn
+      KC_PROXY: edge
+    command: >
+      start
+      --import-realm
+      --spi-authenticator-login-type-authenticator-jdbc-url=jdbc:mysql://mysql-edufy:3306/edufy
+      --spi-authenticator-login-type-authenticator-username=admin
+      --spi-authenticator-login-type-authenticator-password=password
+      --spi-admin--allowed-system-variables=OAUTH2_CLIENT_SECRET,GOOGLE_CLIENT_SECRET,EDUFY_ADMIN_SERVICE_SECRET
+
+
+networks:
+  keycloak-network:

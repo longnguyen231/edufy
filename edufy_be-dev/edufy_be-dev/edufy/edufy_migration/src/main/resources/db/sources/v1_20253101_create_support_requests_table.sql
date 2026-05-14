@@ -1,0 +1,15 @@
+CREATE TABLE support_requests (
+id CHAR(36) PRIMARY KEY,
+entity_id CHAR(36) NULL,
+entity_type ENUM('STUDENT', 'TUTOR', 'GUEST') NULL,
+full_name VARCHAR(255) NOT NULL,
+phone VARCHAR(20) NOT NULL,
+email VARCHAR(255),
+message TEXT NOT NULL,
+status ENUM('NEW', 'CALLED', 'DONE', 'CANCEL') DEFAULT 'NEW',
+created_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+created_by VARCHAR(36),
+last_modified_by VARCHAR(36),
+last_modified_date DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+is_deleted BOOLEAN DEFAULT FALSE
+);
